@@ -3,68 +3,241 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfólio - Desenvolvedor Android</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Portfólio de Felipe Santos, desenvolvedor Android focado em Kotlin, Jetpack Compose e aplicativos publicados na Google Play.">
+  <title>Felipe Santos | Desenvolvedor Android</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='28' font-weight='700'%3EFS%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="profile">
-    <img src="profile.png" alt="Foto de Perfil" class="profile-img">
-    <h1>Felipe Santos</h1>
-    <h2>Desenvolvedor Android</h2>
-    <p class="profile-resume">
-      Sim, gosto do que faço!
-    </p>
-    <div class="profile-links">
-      <a href="https://github.com/felipeS5" target="_blank">GitHub</a>
-      <a href="https://www.linkedin.com/in/felipe-santos-0571ba2b2" target="_blank">LinkedIn</a>
+  <a href="#conteudo-principal" class="skip-link visually-hidden">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#conteudo-principal" class="brand" aria-label="Felipe Santos, início">
+        <span class="brand-mark" aria-hidden="true">FS</span>
+        <span class="brand-name">Felipe Santos</span>
+      </a>
+
+      <div class="topbar-actions">
+        <nav aria-label="Principal">
+          <ul class="nav-links">
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#apps">Apps</a></li>
+            <li><a href="#skills">Skills</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="theme-toggle">
+          <span class="theme-option theme-option-dark">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="visually-hidden">Ativar tema escuro</span>
+          </span>
+          <span class="theme-option theme-option-light">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span class="visually-hidden">Ativar tema claro</span>
+          </span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
-    <section id="sobre">
-      <h2>Sobre</h2>
-      <p>
-        Sou desenvolvedor Android com conhecimentos em Kotlin, Java, Jetpack Compose, Room, Firebase, Material Design, MVVM, Git, GitHub e estou no 4° semestre de Engenharia de Software. Possuo 2 aplicativos publicados na Playstore.
-      </p>
-    </section>
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="hero-eyebrow">Desenvolvedor Android · Engenharia de Software</p>
+        <h1 id="conteudo-principal" tabindex="-1">Felipe Santos</h1>
+        <p class="hero-lead">
+          Sim, gosto do que faço! Desenvolvo aplicativos Android nativos com foco em clareza, desempenho e boa experiência de uso.
+        </p>
 
-    <section id="apps">
-      <h2>Apps</h2>
-      <div class="cards">
-        <div class="card">
-          <h3>Kanbase</h3>
-          <p>Organize suas tarefas de forma simples e eficiente! Nosso app oferece uma maneira fácil de gerenciar suas tarefas e projetos baseada no sistema kanban.</p>
-          <a href="https://play.google.com/store/apps/details?id=com.fsmsh.kanbase&hl=pt_BR" target="_blank">Ver na Play Store</a>
-        </div>
-        <div class="card">
-          <h3>MatinApp</h3>
-          <p>O MatinApp é seu aliado para começar o dia com mais foco, disposição e equilíbrio.
-Com ele, você cria e organiza sua rotina matinal de forma prática.</p>
-          <a href="https://play.google.com/store/apps/details?id=com.fsmsh.matina&hl=pt_BR" target="_blank">Ver na Play Store</a>
+        <div class="hero-links">
+          <a href="https://github.com/felipeS5" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+            </svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/felipe-santos-0571ba2b2" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+            </svg>
+            LinkedIn
+          </a>
         </div>
       </div>
     </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <ul class="skills-list">
-        <li>Android</li>
-        <li>Jetpack Compose</li>
-        <li>Kotlin</li>
-        <li>Java</li>
-        <li>UI/UX</li>
-        <li>Firebase</li>
-        <li>MVVM</li>
-        <li>Room</li>
-        <li>Git & GitHub</li>
-      </ul>
-    </section>
+    <div class="container content-stack">
+      <section id="sobre" class="section">
+        <div class="section-header">
+          <h2>Sobre</h2>
+        </div>
+
+        <p class="about-text">
+          Sou desenvolvedor Android com experiência em Kotlin, Java, Jetpack Compose, Room, Firebase, Material Design, MVVM e Git/GitHub. Atualmente curso o 4° semestre de Engenharia de Software e mantenho 2 aplicativos publicados na Google Play, cuidando desde a arquitetura até o acabamento da interface.
+        </p>
+
+        <dl class="facts-grid">
+          <div class="fact-item">
+            <dt>Foco principal</dt>
+            <dd>Android nativo com Kotlin, Java e Jetpack Compose</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Formação</dt>
+            <dd>Engenharia de Software (4° semestre)</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Publicações</dt>
+            <dd>2 apps publicados na Google Play</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="apps" class="section">
+        <div class="section-header">
+          <h2>Apps publicados</h2>
+          <p class="section-subtitle">Projetos disponíveis na Google Play Store.</p>
+        </div>
+
+        <div class="apps-grid">
+          <article class="app-card">
+            <div class="app-card-head">
+              <img src="assets/matina-icon.png" alt="Ícone do aplicativo Matina" width="64" height="64" decoding="async" class="app-icon">
+              <div class="app-meta">
+                <h3>Matina</h3>
+                <p class="app-category">Rotina matinal e hábitos</p>
+              </div>
+            </div>
+
+            <p class="app-description">
+              Aliado para começar o dia com foco, disposição e constância. Em vez de uma lista comum, conduz cada hábito da manhã passo a passo com timer guiado — sem precisar criar conta.
+            </p>
+
+            <ul class="app-highlights" role="list">
+              <li>Timer guiado passo a passo com auto-início entre hábitos</li>
+              <li>8 metas prontas e hábitos personalizáveis em cor, ordem e duração</li>
+              <li>Sequência de dias, calendário histórico e lembretes de manhã e sono</li>
+              <li>Funciona offline, com modo escuro, backup em JSON e suporte a PT, EN e ES</li>
+            </ul>
+
+            <div class="app-card-footer">
+              <ul class="tag-list" role="list" aria-label="Tecnologias e destaques do Matina">
+                <li>Kotlin</li>
+                <li>Jetpack Compose</li>
+                <li>Room</li>
+                <li>Offline-first</li>
+              </ul>
+
+              <a href="https://play.google.com/store/apps/details?id=com.fsmsh.matina&hl=pt_BR" target="_blank" rel="noopener noreferrer" class="btn btn-card">
+                Ver na Play Store<span class="visually-hidden"> — Matina</span>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div class="app-card-head">
+              <img src="assets/kanbase-icon.png" alt="Ícone do aplicativo KanBase" width="64" height="64" decoding="async" class="app-icon">
+              <div class="app-meta">
+                <h3>KanBase</h3>
+                <p class="app-category">Gestão de tarefas em Kanban</p>
+              </div>
+            </div>
+
+            <p class="app-description">
+              Organize tarefas e projetos de forma visual, simples e eficiente com um fluxo baseado no método Kanban, adaptando cada cartão às informações que você realmente precisa.
+            </p>
+
+            <ul class="app-highlights" role="list">
+              <li>Fluxo Kanban com 3 estados de tarefas para acompanhar o progresso</li>
+              <li>Campos opcionais por tarefa: datas de início e prazo, prioridade e tags</li>
+              <li>Notificações prévias configuráveis e resumo diário de pendências</li>
+              <li>Armazenamento local com login e sincronização em nuvem via Firebase</li>
+            </ul>
+
+            <div class="app-card-footer">
+              <ul class="tag-list" role="list" aria-label="Tecnologias e destaques do KanBase">
+                <li>Java</li>
+                <li>Android</li>
+                <li>Firebase</li>
+                <li>Material Design</li>
+              </ul>
+
+              <a href="https://play.google.com/store/apps/details?id=com.fsmsh.kanbase&hl=pt_BR" target="_blank" rel="noopener noreferrer" class="btn btn-card">
+                Ver na Play Store<span class="visually-hidden"> — KanBase</span>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="section">
+        <div class="section-header">
+          <h2>Skills</h2>
+        </div>
+
+        <div class="skills-groups">
+          <div class="skill-group">
+            <h3>Android &amp; Interface</h3>
+            <ul class="skills-list" role="list">
+              <li>Android</li>
+              <li>Kotlin</li>
+              <li>Java</li>
+              <li>Jetpack Compose</li>
+              <li>Material Design</li>
+              <li>UI/UX</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Arquitetura &amp; Dados</h3>
+            <ul class="skills-list" role="list">
+              <li>MVVM</li>
+              <li>Room</li>
+              <li>Firebase</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Versionamento</h3>
+            <ul class="skills-list" role="list">
+              <li>Git &amp; GitHub</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer>
-    <p>© 2025 Felipe Santos - Todos os direitos reservados</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Felipe Santos · Todos os direitos reservados</p>
+      <div class="footer-links">
+        <a href="https://github.com/felipeS5" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/felipe-santos-0571ba2b2" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
